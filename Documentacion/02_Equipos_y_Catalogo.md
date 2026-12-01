@@ -1,62 +1,99 @@
-# Miembro 2 — Registro de equipos y catálogo
+# Martínez Martínez Samuel — Registro de equipos y catálogo
 
-**Integrante:** _______________________
+**Integrante:** Martínez Martínez Samuel  
+**Código a su cargo:** `equipos.c`, `equipos.h`
 
-**Código a tu cargo:** `equipos.h`, `equipos.c`
+## 3. Marco teórico: aritmética de apuntadores
 
-## Secciones que te corresponden (PDF 8.2)
+La aritmética de apuntadores es el conjunto de operaciones permitidas sobre direcciones de memoria. Estas operaciones permiten desplazarse de forma secuencial según el tamaño en bytes del tipo de dato al que apunta el puntero. Por eso, sumar o restar una unidad a un apuntador no lo desplaza un solo byte, sino el tamaño completo del tipo base.
 
-- **3. Marco teórico — tema: aritmética de apuntadores**
-- **4. Diseño de la estructura `Equipo`** (miembros y matriz de movimientos)
-- **6. Documentación de funciones** — las de tu módulo
-- **11. Evidencias de ejecución** — registro y visualización del catálogo
+### Principio de escalamiento
 
-## Qué pide el PDF
+El desplazamiento de un apuntador se ajusta automáticamente al tamaño del tipo de dato al que apunta. El compilador utiliza `sizeof(tipo_dato)` para posicionarlo correctamente en el siguiente elemento de memoria.
 
-- Explicar la estructura `Equipo`, sus miembros y la matriz `movimientos[4][2]`.
-- Documentar parámetros, retorno y responsabilidad de cada función.
-- Captura que demuestre el registro y la visualización del catálogo.
-- El PDF exige recorrer el arreglo con una variable de apuntador y `p++` en `mostrarCatalogo()`.
+### Operaciones permitidas descritas
 
-## Dónde está en el código
+1. **Incremento (`ap++`):** avanza la dirección almacenada exactamente `sizeof(tipo_dato)` bytes, hasta el siguiente elemento contiguo.
+2. **Decremento (`ap--`):** retrocede exactamente `sizeof(tipo_dato)` bytes, hasta el elemento anterior.
 
-| Elemento | Archivo |
-|---|---|
-| `typedef struct { ... } Equipo` | `laboratorio.h` |
-| `capturarEquipos()` | `equipos.c` |
-| `mostrarCatalogo()` (recorrido con `p++`) | `equipos.c` |
-| `mostrarEquipo()`, `categoriaValida()`, `codigoExiste()` | `equipos.c` |
+El acceso `equipos[i].codigo` equivale a desplazar el apuntador y utilizar el operador flecha: `(equipos + i)->codigo`.
 
-## Preguntas guía para investigar
+```c
+equipos[i].codigo       // Notación de arreglo
+(equipos + i)->codigo  // Notación de apuntador
+```
 
-- ¿Qué significa sumar o incrementar un apuntador a estructura? ¿Cuántos bytes avanza `p++`?
-- ¿Qué relación hay entre `equipos[i]` y `*(equipos + i)`?
-- ¿Por qué `mostrarCatalogo()` recibe el arreglo como `const`?
-- ¿Cómo se interpreta la matriz `movimientos`: qué es una fila y qué es una columna?
-- ¿Por qué `capturarEquipos()` recibe un apuntador a la cantidad y no el valor?
-- ¿Cómo se garantiza que los códigos no se repitan y que la categoría sea válida?
-- ¿Para qué se usan `fgets()`, `strcspn()` y `strcmp()` en el registro?
+### Paso por valor y por referencia
 
-## Capturas de pantalla requeridas
+- **Paso por valor:** la función recibe una copia del dato original. Por ejemplo, `int cantidad` en `mostrarCatalogo()`. Una modificación local no cambia el valor original.
+- **Paso por referencia mediante apuntadores:** se pasa la dirección de memoria de la variable original, como `int *cantidad` en `capturarEquipos()`. La función puede utilizar `*cantidad` para modificar directamente el valor almacenado en `main()`.
+- **Calificador `const`:** parámetros como `const Equipo equipos[]` o `const Equipo *equipo` establecen un contrato de solo lectura. El compilador impide que la función altere los atributos durante consultas o impresiones.
 
-- [ ] Registro de equipos (captura de varios equipos durante la captura).
-- [ ] Catálogo mostrado con la opción 1.
-- [ ] (Opcional) Un rechazo por código repetido o categoría inválida.
+## 4. Diseño de la estructura `Equipo`
 
-## Tu texto
+Se utiliza `typedef` junto con `struct` para definir la estructura `Equipo`. `typedef` facilita su uso al crear variables, arreglos y parámetros sin tener que repetir la palabra `struct`.
 
-### Marco teórico: aritmética de apuntadores
-_(escribe aquí)_
+La estructura agrupa siete miembros y el catálogo puede almacenar hasta 100 registros.
 
-### Diseño de la estructura `Equipo`
-_(escribe aquí)_
+| Miembro | Tipo | Descripción |
+|---|---|---|
+| `codigo` | `int` | Identificador único del equipo, entre 1 y 99,999; sirve para buscarlo y ordenarlo. |
+| `nombre` | `char` | Nombre del equipo; permite espacios y hasta 39 caracteres visibles. |
+| `categoria` | `char` | Clasificación del equipo: `Computo`, `Medición` o `Electrónica`. |
+| `total` | `int` | Cantidad total de unidades existentes, entre 1 y 500. |
+| `disponibles` | `int` | Cantidad de unidades disponibles para préstamo. |
+| `prestados` | `int` | Cantidad de unidades actualmente prestadas. |
+| `movimientos[SEMANAS][COLUMNAS_MOV]` | `int` | Matriz que registra el historial de operaciones durante cuatro semanas. |
 
-### Documentación de las funciones de mi módulo
-_(para cada función: parámetros, tipo de retorno, responsabilidad)_
+### 4.1. Matriz de movimientos
 
-### Evidencias
-_(inserta capturas con un pie de figura)_
+`movimientos[SEMANAS][COLUMNAS_MOV]` equivale a una matriz de 4 filas por 2 columnas.
 
-## Fuentes consultadas (Teams)
+- **Filas (índices 0 a 3):** representan las semanas 1, 2, 3 y 4, respectivamente.
+- **Columnas (índices 0 y 1):** distinguen el tipo de operación:
+  - Columna 0: acumula las unidades prestadas.
+  - Columna 1: acumula las unidades devueltas.
 
-- 
+Al dar de alta un equipo, todas las celdas de la matriz se inicializan en cero durante `capturarEquipos()`. Cada nuevo registro inicializa todas las semanas y columnas antes de incrementar `*cantidad`.
+
+## 7. Documentación de funciones del módulo
+
+### `capturarEquipos`
+
+**Prototipo:** `void capturarEquipos(Equipo equipos[], int *cantidad);`
+
+- **Parámetros:** `equipos[]` es el arreglo donde se guardarán los registros; `cantidad` es un apuntador entero que almacena el número de equipos registrados.
+- **Retorno:** `void`; actualiza el arreglo y el contador mediante el apuntador.
+- **Responsabilidad:** solicita el código, nombre, categoría y cantidad total de cada equipo. Verifica que el código no esté repetido, que el nombre no esté vacío ni exceda el límite y que la categoría sea válida.
+
+### `mostrarCatalogo`
+
+**Prototipo:** `void mostrarCatalogo(const Equipo equipos[], int cantidad);`
+
+- **Parámetros:** `equipos[]` es un arreglo constante, de solo lectura; `cantidad` indica cuántos equipos se han capturado.
+- **Retorno:** `void`; muestra la información.
+- **Responsabilidad:** verifica si el catálogo contiene registros. Si los hay, muestra una tabla con la información de los equipos; de lo contrario, informa que el catálogo está vacío.
+
+### `mostrarEquipo`
+
+**Prototipo:** `void mostrarEquipo(const Equipo *equipo);`
+
+- **Parámetro:** `equipo` es un apuntador constante a un equipo específico.
+- **Retorno:** `void`.
+- **Responsabilidad:** imprime la información completa de un equipo localizado mediante una búsqueda, incluyendo nombre, código, unidades disponibles e historial de movimientos.
+
+### `categoriaValida`
+
+**Prototipo:** `int categoriaValida(const char categoria[]);`
+
+- **Parámetro:** `categoria` es la cadena ingresada por el usuario.
+- **Retorno:** devuelve `1` si coincide exactamente con una categoría permitida y `0` en caso contrario.
+- **Responsabilidad:** comprueba que la categoría sea `Computo`, `Medición` o `Electrónica`.
+
+### `codigoExiste`
+
+**Prototipo:** `int codigoExiste(const Equipo equipos[], int cantidad, int codigo);`
+
+- **Parámetros:** `equipos[]` es el catálogo de solo lectura; `cantidad` indica cuántos registros hay; `codigo` es el identificador que se desea verificar.
+- **Retorno:** devuelve `1` si el código ya existe y `0` si no está registrado.
+- **Responsabilidad:** busca si el código proporcionado ya aparece en el catálogo, garantizando que no haya códigos duplicados.

@@ -1,80 +1,65 @@
-# Miembro 5 — Historial, reportes y pruebas
+# Juárez Nájera Oscar Giovanni — Historial, reportes y pruebas
 
-**Integrante:** _______________________
+**Integrante:** Juárez Nájera Oscar Giovanni  
+**Código a su cargo:** `reportes.h`, `reportes.c`
 
-**Código a tu cargo:** `reportes.h`, `reportes.c`
+## 9. Condiciones de integridad utilizadas para controlar los préstamos y devoluciones
 
-## Secciones que te corresponden (PDF 8.2)
+La revisión de que los datos tengan sentido se realiza principalmente en `equipoEsConsistente()`. El resultado final se muestra en el reporte general dentro de `generarResumen()`. El propósito es evitar que el programa trabaje con información incoherente, como cantidades negativas o valores que no coinciden entre las existencias registradas y los movimientos semanales.
 
-- **6. Documentación de funciones** — las de tu módulo
-- **10. Resultados de las pruebas realizadas** (consolidas las pruebas de todo el equipo)
-- **11. Evidencias de ejecución** — consulta de historial y reporte general
+### Funcionamiento de `equipoEsConsistente()`
 
-## Qué pide el PDF
+Al revisar un equipo, la función recorre todas las semanas y acumula por separado el total de unidades prestadas y el total de unidades devueltas. Después evalúa cuatro condiciones unidas mediante operadores lógicos de conjunción; todas deben cumplirse para que la función devuelva `1`. Si alguna falla, devuelve `0`.
 
-- Documentar parámetros, retorno y responsabilidad de cada función.
-- Presentar los resultados de las pruebas. El PDF (sección 7) pide verificar las condiciones de integridad mediante pruebas de ejecución, y el equipo debe probar con **al menos 20 registros de equipo**.
-- Capturas de la consulta de historial y del reporte general.
-- Recordar que el reporte debe construir una matriz de resumen de 4 filas × 2 columnas con ciclos anidados.
+Las cuatro condiciones son:
 
-## Dónde está en el código
+1. `disponibles >= 0`: no puede haber menos de cero unidades disponibles.
+2. `prestados >= 0`: no puede haber menos de cero unidades prestadas.
+3. `disponibles + prestados == total`: las unidades disponibles y prestadas deben sumar exactamente el total registrado.
+4. `prestamos acumulados - devoluciones acumuladas == prestados`: la diferencia entre todas las unidades prestadas y devueltas debe coincidir con las unidades que actualmente aparecen como prestadas.
 
-| Elemento | Archivo |
-|---|---|
-| `mostrarHistorial()` (recibe `const Equipo *`) | `reportes.c` |
-| `generarResumen()` (recibe el arreglo `const`) | `reportes.c` |
-| `equipoEsConsistente()` | `reportes.c` |
-| `procesarHistorial()` | `reportes.c` |
+### Verificación en `generarResumen()`
 
-## Preguntas guía para investigar
+Mientras `generarResumen()` recorre el arreglo de equipos para obtener las estadísticas generales, llama a `equipoEsConsistente()` para revisar cada registro. Cada vez que la revisión devuelve falso, aumenta el contador `inconsistentes`.
 
-- ¿Qué impide modificar los datos cuando un parámetro es `const Equipo *`?
-- ¿Cómo se consolida la matriz de resumen a partir de las matrices de cada equipo?
-- ¿Qué indicadores pide el PDF en el reporte general y de dónde sale cada uno?
-- ¿Cómo comprobarían, después de cada transacción, que se cumplen las invariantes?
-- ¿Cómo registrarán el resultado de cada prueba (datos de entrada, resultado obtenido, cumple/no cumple)?
+Al final del reporte, si el contador es cero, se imprime que la verificación es correcta para todos los equipos. Si hay registros que no cumplen las condiciones, se muestra un error y la cantidad de equipos inconsistentes.
 
-## Escenarios de prueba a ejecutar y registrar
+## 10. Resultados de las pruebas realizadas
 
-Usa `../Codigo/datos_prueba_20_equipos.txt` para el registro de 20 equipos. Completa las
-columnas con lo que **observes** al ejecutar el programa.
+Se realizaron pruebas para comprobar la consulta individual del historial, la generación del reporte general y la detección de errores de integridad.
 
-| # | Escenario | Datos de entrada que usaste | Resultado obtenido | ¿Invariantes cumplidas? |
-|---|---|---|---|---|
-| 1 | Registro de al menos 20 equipos | | | |
-| 2 | Visualización del catálogo | | | |
-| 3 | Préstamo exitoso | | | |
-| 4 | Préstamo rechazado por falta de existencias | | | |
-| 5 | Préstamo rechazado por código, semana o cantidad inválidos | | | |
-| 6 | Devolución exitosa | | | |
-| 7 | Devolución rechazada por exceder lo prestado | | | |
-| 8 | Búsqueda lineal (con y sin coincidencia) | | | |
-| 9 | Búsqueda binaria antes de ordenar | | | |
-| 10 | Búsqueda por nombre (con y sin coincidencia) | | | |
-| 11 | Ordenamiento por inserción | | | |
-| 12 | Búsqueda binaria después de ordenar | | | |
-| 13 | Consulta de historial | | | |
-| 14 | Reporte general | | | |
-| 15 | Opción de menú inválida | | | |
-| 16 | Errores en el registro (cantidad, código repetido, categoría) | | | |
-| 17 | Registro con 100 equipos (capacidad máxima) | | | |
+### Consulta del historial
 
-## Capturas de pantalla requeridas
+Cuando se consulta un equipo existente, `procesarHistorial()` recibe un código entero válido, utiliza `buscarCodigoLineal()` para localizar el registro y llama a `mostrarHistorial()`. En pantalla se muestran los datos básicos del equipo, una tabla con las cuatro semanas, las unidades prestadas y devueltas de cada semana, los totales de ambas columnas y las unidades que actualmente están prestadas. La consulta utiliza un apuntador constante para no modificar la información original.
 
-- [ ] Consulta de historial de un equipo con movimientos.
-- [ ] Reporte general.
+También se probaron entradas que no eran enteros válidos y códigos que no estaban en el arreglo. Ante una entrada inválida, `leerNumero()` avisa y cancela la consulta. Cuando el código no existe, `buscarCodigoLineal()` devuelve `NULL` y se muestra un mensaje indicando que no se encontró el equipo. También se revisó el caso en que `mostrarHistorial()` recibe directamente un apuntador `NULL`, comprobando que lo detecta al inicio sin provocar un error de memoria.
 
-## Tu texto
+### Pruebas de integridad
 
-### Documentación de las funciones de mi módulo
-_(para cada función: parámetros, tipo de retorno, responsabilidad)_
+- **Escenario válido:** todos los equipos cumplieron las cuatro reglas de `equipoEsConsistente()`. La función devolvió `1` para cada equipo, el contador `inconsistentes` permaneció en cero y el reporte mostró que la verificación era correcta.
+- **Escenario inválido:** se modificaron intencionalmente los valores de un equipo para que `disponibles + prestados` no coincidiera con `total`, o para que la diferencia entre préstamos y devoluciones no coincidiera con `prestados`. En este caso, `equipoEsConsistente()` devolvió `0`, aumentó el contador de inconsistentes y el reporte mostró un error con la cantidad de equipos afectados.
 
-### Resultados de las pruebas
-_(resume los resultados de la tabla anterior y explica cómo verificaron las invariantes)_
+### Pruebas del reporte general
 
-### Evidencias
-_(inserta capturas con un pie de figura)_
+Se probó `generarResumen()` con varios equipos de distintas categorías y movimientos distribuidos en varias semanas. Se comprobó que se acumularan correctamente:
 
-## Fuentes consultadas (Teams)
+- Las unidades totales, disponibles y prestadas de todo el catálogo.
+- La cantidad de tipos de equipo por categoría, mediante comparaciones con `strcmp()`.
+- La matriz de resumen semanal, que suma los préstamos y devoluciones de todos los equipos por semana.
 
-- 
+## 11. Evidencias de ejecución
+
+El documento final del equipo incluye las siguientes evidencias compartidas:
+
+- **Figura 1:** Registro inicial y visualización del catálogo de equipos.
+- **Figura 2:** Registro exitoso de préstamos.
+- **Figura 3:** Registro y validación de devoluciones.
+- **Figura 4:** Reporte general del inventario.
+- **Figura 5:** Búsqueda lineal por código.
+- **Figura 6:** Validación y ordenamiento por inserción.
+- **Figuras 7.1, 7.2 y 7.3:** Ordenamiento del catálogo y búsqueda binaria.
+- **Figura 8:** Búsqueda de equipos por nombre.
+
+## Alcance del contenido de esta sección
+
+En el documento final, la parte de Oscar desarrolla las condiciones de integridad, la validación del historial y los resultados de las pruebas del reporte general. No se añadió una documentación individual de prototipos de `reportes.h/.c` porque esa descripción no aparece desarrollada en su sección del PDF.
