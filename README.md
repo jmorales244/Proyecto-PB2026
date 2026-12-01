@@ -1,160 +1,126 @@
 # Sistema de Control de Préstamos de Equipo de Laboratorio
 
-**Proyecto PB2026 – Programación Básica**
+Aplicación de consola desarrollada en **lenguaje C** para administrar el inventario de equipo de laboratorio, registrar préstamos y devoluciones, consultar historiales de movimientos y generar reportes generales.
 
-Aplicación de consola desarrollada en lenguaje C para administrar el inventario de equipos de un laboratorio académico, controlar préstamos y devoluciones, consultar historiales de movimientos y generar reportes generales.
+Este proyecto fue desarrollado como parte de la asignatura **Programación Básica** de la Licenciatura en Ingeniería en Ciencias de la Computación de la Benemérita Universidad Autónoma de Puebla (BUAP).
 
----
+## Descripción del proyecto
 
-## 1. Descripción del proyecto
+El sistema permite llevar el control de los equipos disponibles en un laboratorio académico. Cada equipo cuenta con un código único, nombre, categoría, cantidad total de unidades, unidades disponibles y unidades prestadas.
 
-El sistema permite llevar un control organizado de los equipos disponibles en un laboratorio académico. Su propósito es facilitar la administración del inventario y mantener un registro de las operaciones realizadas durante un periodo de cuatro semanas.
+También registra los movimientos realizados durante un periodo de cuatro semanas, permitiendo consultar el historial de préstamos y devoluciones de cada equipo.
 
-La aplicación utiliza estructuras (`struct`), arreglos unidimensionales, matrices, funciones y apuntadores para almacenar, consultar y modificar la información de los equipos.
+La aplicación utiliza una estructura modular, separando las responsabilidades en distintos archivos fuente y de cabecera para facilitar la organización, mantenimiento y comprensión del código.
 
-Toda la información se conserva en memoria durante la ejecución del programa.
+## Funcionalidades principales
 
-## 2. Funcionalidades principales
+- **Registro de equipos:** captura de códigos únicos, nombres, categorías y cantidades iniciales.
+- **Catálogo de equipos:** visualización de los equipos registrados y sus existencias.
+- **Préstamos:** registro de unidades prestadas, validando la disponibilidad.
+- **Devoluciones:** registro de unidades devueltas, evitando exceder la cantidad actualmente prestada.
+- **Búsqueda lineal:** localización de equipos mediante su código.
+- **Búsqueda binaria:** búsqueda por código después de ordenar el catálogo.
+- **Búsqueda por nombre:** localización de equipos mediante su nombre.
+- **Ordenamiento por inserción:** organización del catálogo en orden ascendente según el código.
+- **Historial de movimientos:** consulta de préstamos y devoluciones registrados durante las cuatro semanas.
+- **Reporte general:** resumen de las existencias y movimientos del inventario.
 
-El sistema cuenta con las siguientes opciones:
+## Tecnologías y conceptos utilizados
 
-| Opción | Funcionalidad |
-|---|---|
-| 1 | Mostrar catálogo de equipos |
-| 2 | Registrar préstamos |
-| 3 | Registrar devoluciones |
-| 4 | Búsqueda lineal por código |
-| 5 | Ordenamiento por código mediante inserción |
-| 6 | Búsqueda binaria por código |
-| 7 | Búsqueda de equipos por nombre |
-| 8 | Consultar historial de movimientos |
-| 9 | Generar reporte general |
-| 0 | Finalizar el programa |
+- Lenguaje C
+- GCC (GNU Compiler Collection)
+- Programación modular mediante archivos `.c` y `.h`
+- Estructuras (`struct`)
+- Arreglos unidimensionales y matrices
+- Funciones y prototipos
+- Apuntadores y aritmética de apuntadores
+- Paso de parámetros por valor y por referencia
+- Búsqueda lineal y binaria
+- Ordenamiento por inserción
+- Validación de datos y condiciones de integridad
 
-### Características adicionales
+## Organización del proyecto
 
-- Validación de códigos únicos.
-- Control de unidades disponibles y prestadas.
-- Registro de movimientos durante cuatro semanas.
-- Validación de cantidades para evitar inconsistencias en el inventario.
-- Protección de los registros cuando una operación es rechazada.
-- Búsqueda binaria habilitada únicamente después de ordenar el catálogo.
-
-## 3. Tecnologías utilizadas
-
-- **Lenguaje:** C
-- **Estándar:** C99
-- **Compilador:** GCC
-- **Entorno de desarrollo:** Visual Studio Code
-- **Control de versiones:** Git y GitHub
-
-### Bibliotecas estándar
-
-- `stdio.h` – Entrada y salida de datos.
-- `stdlib.h` – Funciones generales y conversión de datos.
-- `string.h` – Manipulación y comparación de cadenas.
-- `errno.h` – Manejo de errores en conversiones.
-- `limits.h` – Límites de los tipos de datos enteros.
-
-## 4. Organización del proyecto
-
-El código fuente se encuentra dividido en archivos para facilitar su mantenimiento y comprensión.
-
-```text
-Codigo/
-│
-├── main.c
-│
-├── laboratorio.c
-├── laboratorio.h
-│
-├── equipos.c
-├── equipos.h
-│
-├── prestamos.c
-├── prestamos.h
-│
-├── busquedas.c
-├── busquedas.h
-│
-├── reportes.c
-├── reportes.h
-│
-└── laboratorio.exe
-```
-
-### Responsabilidades de los módulos
+El código fuente está dividido en los siguientes módulos:
 
 | Archivo | Responsabilidad |
 |---|---|
-| `main.c` | Control del flujo general y menú principal. |
-| `laboratorio.c / .h` | Definiciones compartidas, estructura `Equipo`, constantes y funciones auxiliares. |
-| `equipos.c / .h` | Registro inicial y visualización del catálogo. |
-| `prestamos.c / .h` | Registro y control de préstamos y devoluciones. |
-| `busquedas.c / .h` | Búsquedas lineal, binaria, por nombre y ordenamiento por inserción. |
-| `reportes.c / .h` | Consulta de historiales y generación de reportes. |
+| `main.c` | Control del menú principal y coordinación del programa. |
+| `laboratorio.c` / `laboratorio.h` | Definición de la estructura `Equipo`, constantes y funciones auxiliares compartidas. |
+| `equipos.c` / `equipos.h` | Registro inicial y visualización del catálogo de equipos. |
+| `prestamos.c` / `prestamos.h` | Registro y validación de préstamos y devoluciones. |
+| `busquedas.c` / `busquedas.h` | Búsquedas por código y nombre, y ordenamiento por inserción. |
+| `reportes.c` / `reportes.h` | Consulta del historial de movimientos y generación del reporte general. |
 
-## 5. Compilación y ejecución
+## Integrantes y contribuciones
 
-### Requisitos
+El proyecto fue desarrollado en equipo. Cada integrante tuvo asignados módulos y responsabilidades específicas:
 
-- GCC instalado y disponible en el PATH del sistema.
-- Terminal de Windows, PowerShell, MSYS2 o una terminal compatible.
+| Integrante | Módulos asignados | Contribución |
+|---|---|---|
+| **Pérez Flores Eileen Hilda** | `main.c`, `laboratorio.c`, `laboratorio.h` | Arquitectura general del programa, coordinación del menú principal, estructura compartida `Equipo`, constantes y funciones auxiliares. |
+| **Martínez Martínez Samuel** | `equipos.c`, `equipos.h` | Registro de equipos, validación de datos y administración del catálogo. |
+| **Vazquez Bernardino Jonas** | `prestamos.c`, `prestamos.h` | Lógica de préstamos y devoluciones, actualización del inventario y validación de las transacciones. |
+| **Juárez Morales Julian Jheremy** | `busquedas.c`, `busquedas.h` | Búsqueda lineal, búsqueda binaria, búsqueda por nombre y ordenamiento por inserción. |
+| **Juárez Nájera Oscar Giovanni** | `reportes.c`, `reportes.h` | Consulta del historial de movimientos, generación de reportes generales y verificación de las condiciones de integridad del inventario. |
 
-### Compilar el proyecto
+## Compilación y ejecución
 
-Desde la carpeta `Codigo`, ejecutar:
+Para compilar el proyecto es necesario tener instalado GCC y ejecutar el siguiente comando desde la carpeta que contiene los archivos fuente:
 
 ```bash
 gcc -Wall -Wextra -pedantic -std=c99 main.c laboratorio.c equipos.c prestamos.c busquedas.c reportes.c -o laboratorio.exe
 ```
 
-### Ejecutar el programa
-
-En Windows PowerShell:
+Para ejecutar el programa en Windows PowerShell:
 
 ```powershell
 .\laboratorio.exe
 ```
 
-En caso de que la compilación termine correctamente, el programa solicitará el registro inicial de los equipos y posteriormente mostrará el menú principal.
+## Modelo de datos
 
-## 6. Modelo de datos
-
-La información de cada equipo se organiza mediante una estructura denominada `Equipo`, que contiene:
+La información de cada equipo se organiza mediante la estructura `Equipo`, que contiene los siguientes atributos:
 
 | Atributo | Descripción |
 |---|---|
 | `codigo` | Identificador único del equipo. |
 | `nombre` | Nombre o descripción del equipo. |
-| `categoria` | Categoría correspondiente. |
-| `total` | Cantidad total de unidades. |
+| `categoria` | Categoría del equipo. |
+| `total` | Cantidad total de unidades registradas. |
 | `disponibles` | Unidades disponibles para préstamo. |
-| `prestados` | Unidades actualmente prestadas. |
-| `movimientos[4][2]` | Historial semanal de préstamos y devoluciones. |
+| `prestados` | Unidades que actualmente se encuentran prestadas. |
+| `movimientos[4][2]` | Historial de préstamos y devoluciones durante cuatro semanas. |
 
-Las categorías disponibles son Computo, Medicion y Electronica.
+Las categorías utilizadas son `Computo`, `Medicion` y `Electronica`.
 
-## 7. Consideraciones del sistema
+La matriz de movimientos almacena las unidades prestadas en la primera columna y las unidades devueltas en la segunda, con una fila correspondiente a cada semana.
 
-- Los datos permanecen en memoria mientras el programa está en ejecución.
-- No se requiere una base de datos ni almacenamiento permanente en archivos.
-- El catálogo se administra mediante un arreglo unidimensional de estructuras.
-- Las operaciones de préstamo y devolución mantienen la integridad de las existencias.
+## Condiciones de integridad
+
+El sistema verifica que las operaciones mantengan la consistencia del inventario:
+
+- Las unidades disponibles y prestadas no pueden ser negativas.
+- La suma de unidades disponibles y prestadas debe coincidir con el total.
+- Las unidades prestadas acumuladas menos las devueltas deben coincidir con las unidades actualmente prestadas.
+- No se permiten préstamos superiores a las unidades disponibles.
+- No se permiten devoluciones superiores a las unidades actualmente prestadas.
+- Los movimientos deben registrarse dentro de las cuatro semanas establecidas.
 - La búsqueda binaria requiere que el catálogo esté previamente ordenado por código.
 
-## 8. Objetivo académico
+## Alcance del proyecto
 
-Este proyecto tiene como finalidad aplicar los fundamentos de programación en C mediante el desarrollo de una aplicación funcional que integra:
+La información se almacena temporalmente en memoria durante la ejecución del programa. No se utiliza una base de datos ni almacenamiento permanente en archivos externos.
 
-- Estructuras de datos mediante `typedef struct`.
-- Arreglos y matrices.
-- Funciones y prototipos.
-- Apuntadores y aritmética de apuntadores.
-- Paso de parámetros por valor y por referencia.
-- Algoritmos de búsqueda y ordenamiento.
-- Validación de datos e integridad de información.
+El sistema se enfoca exclusivamente en la administración del inventario, sus existencias y los movimientos de préstamo y devolución.
+
+## Objetivo académico
+
+Este proyecto tiene como finalidad aplicar los fundamentos de programación en C mediante el desarrollo de una aplicación funcional y modular. Su implementación permite poner en práctica el uso de estructuras, arreglos, matrices, funciones, apuntadores, validaciones y algoritmos de búsqueda y ordenamiento.
 
 ---
 
-**Proyecto desarrollado en equipo para la materia de Programación Básica.**
+**Benemérita Universidad Autónoma de Puebla (BUAP)**  
+Facultad de Ciencias de la Computación  
+Licenciatura en Ingeniería en Ciencias de la Computación  
+Asignatura: Programación Básica  
